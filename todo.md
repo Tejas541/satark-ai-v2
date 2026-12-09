@@ -1,0 +1,41 @@
+# Project TODO
+
+- [x] Create a dark-theme Satark AI mobile interface with Check, History, and About navigation.
+- [x] Implement server-backed LLM analysis for suspicious messages and links with localized explanations.
+- [x] Persist completed analyses locally and allow a history item to be reopened.
+- [x] Add risk score, risk level, tactics, and URL red-flag result views with subtle animations.
+- [x] Configure the branded Satark AI application icon and app metadata.
+- [x] Add automated tests for the analysis logic and run the app validation suite.
+- [x] Fix the analysis failure that shows “Cannot read properties of undefined (reading '0')” after submitting a message.
+- [x] Add Hindi, Hinglish, and English analysis-language selection with Hinglish as the default.
+- [x] Add a listen control that speaks the completed risk explanation in the selected language.
+- [x] Apply a consistent modern geometric sans-serif typography system without changing the existing layout or colors.
+- [x] Add call-recording upload, optional live recording, transcription, and transcript-based reuse of the existing analysis pipeline without retaining raw audio.
+- [x] Replace Hinglish with Marathi and implement separately persisted Hindi, Marathi, and English interface-language and analysis-output settings.
+- [x] Add prominent Hear and Read result controls for text and transcript-based analysis, with language-matched speech.
+- [x] Add high-risk action guidance and a simple Android/iPhone manual blocking guide while keeping low-risk guidance lightweight.
+- [x] Update the typography hierarchy to Space Grotesk, Rajdhani, Inter, and Noto Sans Devanagari while preserving the current layout and colors.
+- [x] Test multilingual text, audio-transcript, action-guidance, accessibility, and no-raw-audio-retention flows.
+- [x] Define a backward-compatible V2 analysis schema with category, confidence, evidence, likely goal, and targeted recommended actions.
+- [x] Replace final keyword-based scoring with calibrated contextual evidence scoring shared by text and audio-transcript analysis.
+- [x] Add result sections for V2 category, confidence, score rationale, legitimate signals, and likely goal without redesigning the current interface.
+- [x] Improve context-aware link evidence and recommendations without asserting a link or sender is definitively malicious.
+- [x] Add deterministic tests for benign messages, promotions, ambiguous messages, credential scams, advance-fee scams, and transcript-equivalent analysis.
+- [x] Add a server-only Google Safe Browsing lookup using the existing GoogleSafeBrowsing secret without exposing it to the client.
+- [x] Combine verified unsafe URL evidence with the shared V2 text-and-transcript scoring engine and preserve graceful fallback behavior.
+- [x] Add URL intelligence wording within existing evidence and explanation sections without redesigning the UI.
+- [x] Test legitimate, banking, credential-scam, delivery-scam, and normal URL scenarios plus Safe Browsing failures.
+- [x] Upgrade only the backend analysis engine to produce structured, evidence-based LLM assessments with calibrated risk, category, confidence, signals, likely goal, explanation, and actions.
+- [x] Preserve the existing frontend contract, UI, navigation, styling, audio flow, language flow, history, and Google Safe Browsing integration.
+- [x] Add resilient validation and contextual fallback behavior so failed or malformed LLM output does not break analysis.
+- [x] Validate text and transcript-equivalent scenarios across safe, promotional, ambiguous, credential, advance-fee, delivery, and investment contexts.
+- [x] Add explicit server-side URL verification states for verified threats, no threat found, and unavailable Safe Browsing checks.
+- [x] Preserve contextual risk as the primary analysis while representing URL reputation as additional evidence only.
+- [x] Validate Safe Browsing neutral, verified-threat, unavailable, and no-URL behavior without exposing credentials or changing the frontend.
+- [x] Complete a non-invasive end-to-end audit of analysis, Safe Browsing, scoring, data flow, security, logging, and the prescribed scenario tests before applying any further fixes.
+- [x] Rotate the Google Safe Browsing secret and eliminate plaintext credential material from the local workspace artifact.
+- [x] Align risk scores, risk levels, categories, frontend labels, and high-risk guidance to the approved LOW/SUSPICIOUS/HIGH/CRITICAL taxonomy.
+- [x] Add bounded Safe Browsing timeout and explicit rate-limit handling while preserving contextual analysis on verification failure.
+- [x] Redact URL query strings, fragments, credentials, and identifiers from Safe Browsing diagnostics.
+- [x] Render concise URL verification state within the existing links/evidence area.
+- [x] Add approved targeted tests for verification states, timeout, rate limit, LLM failure, bounded URL parsing, duplicate/multiple URLs, audio routing, and risk boundaries.

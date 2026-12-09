@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #FF9500;
+  --color-background: #0A0A0F;
+  --color-surface: #171720;
+  --color-foreground: #F5F5F7;
+  --color-muted: #A8A6B3;
+  --color-border: #292934;
+  --color-success: #48D597;
+  --color-warning: #F5C451;
+  --color-error: #FF6B35;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0A0A0F;
+  color: #F5F5F7;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-devanagari {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0F;
+}
+::-webkit-scrollbar-thumb {
+  background: #292934;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #363542;
+}

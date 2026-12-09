@@ -1,0 +1,7 @@
+{
+  "name": "Satark AI",
+  "description": "Evidence-based suspicious message and link safety analyzer with multilingual support and calibrated risk scoring.",
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
