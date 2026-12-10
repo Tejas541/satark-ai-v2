@@ -242,29 +242,31 @@ The repository also retains legacy Expo application files and supporting infrast
 
 ---
 
+
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js
-- npm
+- Node.js and npm
+- Git
 - Google Gemini API key
-- Google Safe Browsing API key for external URL verification
+- Google Safe Browsing API key (for external URL verification)
+- Expo Go (for mobile testing)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Tejas541/satark-ai-v2.git
 cd satark-ai-v2
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Create a `.env` file in the project root.
 
@@ -277,26 +279,121 @@ Refer to `.env.example` for additional configuration options.
 
 > Never commit actual API credentials to version control.
 
-### 4. Start the backend
+---
+
+### 🖥️ Option A — Run as a Web Application
+
+#### Terminal 1 — Start the Backend
 
 ```bash
 npm run dev
 ```
 
-### 5. Start the frontend
-
-In a separate terminal:
+#### Terminal 2 — Start the Frontend
 
 ```bash
 npx vite --host 0.0.0.0
 ```
 
-### 6. Open the application
+#### Access the Application
 
 | Service | Address |
 |---|---|
 | Frontend | http://localhost:3001 |
 | Backend | http://localhost:3000 |
+
+Open the frontend URL in your browser to access SATARK AI.
+
+---
+
+### 📱 Option B — Run on a Mobile Device
+
+SATARK AI supports mobile testing through Expo Go using a React Native WebView-based implementation.
+
+#### Step 1 — Install Expo Go
+
+- [Android — Google Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent)
+- [iOS — App Store](https://apps.apple.com/app/expo-go/id982107779)
+
+#### Step 2 — Connect to the Same Network
+
+Ensure that your computer and mobile device are connected to the same Wi-Fi network.
+
+#### Step 3 — Identify Your Local IP Address
+
+On Windows:
+
+```powershell
+ipconfig
+```
+
+Identify the IPv4 address of your active network adapter.
+
+#### Step 4 — Configure the Mobile Entry Point
+
+Update the WebView URL in `expo-entry.tsx` with your computer's local IPv4 address.
+
+```tsx
+source={{ uri: "http://YOUR_LOCAL_IP:3001" }}
+```
+
+#### Step 5 — Start the Required Services
+
+**Terminal 1 — Backend**
+
+```bash
+npm run dev
+```
+
+**Terminal 2 — Frontend**
+
+```bash
+npx vite --host 0.0.0.0
+```
+
+**Terminal 3 — Expo Development Server**
+
+```bash
+npm run mobile -- --clear
+```
+
+#### Step 6 — Launch SATARK AI
+
+1. Open Expo Go on your mobile device.
+2. Scan the QR code displayed in the terminal.
+3. Wait for the application to load.
+4. Explore SATARK AI on your smartphone.
+
+> Keep all three development servers running during mobile testing.
+
+---
+
+### 🧪 Validation and Build
+
+```bash
+npm run check
+npm run test
+npm run build
+```
+
+| Command | Purpose |
+|---|---|
+| `npm run check` | TypeScript validation |
+| `npm run test` | Automated software testing |
+| `npm run build` | Production frontend build |
+| `npm run dev` | Backend development server |
+| `npm run mobile` | Expo mobile development server |
+
+---
+
+### ⚠️ Development Notes
+
+- The mobile implementation currently uses React Native WebView.
+- Mobile testing requires network access to the running frontend and backend.
+- Voice functionality depends on browser and device capabilities.
+- Expo Go compatibility depends on the installed Expo SDK version.
+- The current implementation is a functional prototype, not a standalone production Android or iOS application.
+
 
 ---
 
